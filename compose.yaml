@@ -1,0 +1,36 @@
+name: arqop-scrypt-proxy-pool
+
+services:
+  proxy:
+    image: ghcr.io/arqop/stratum-proxy:main
+    container_name: arqop-stack-scrypt-proxy-1
+    restart: unless-stopped
+    init: true
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 512m
+    pids_limit: 256
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    ports:
+      - "4445:3333/tcp"
+    volumes:
+      - ./config/stratum-proxy.conf:/etc/stratum-proxy/stratum-proxy.conf:ro
+      - scrypt-proxy-data:/var/lib/stratum-proxy
+    networks:
+      - pool
+
+networks:
+  pool:
+    external: true
+    name: arqop-pool_pool
+
+volumes:
+  scrypt-proxy-data:
+    name: arqop-scrypt-proxy-data
