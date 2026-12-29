@@ -22,13 +22,14 @@ The public TCP 4445 path is live and passed a Stratum subscribe check. Connect w
 stratum+tcp://pool.arqop.org:4445
 ```
 
-The endpoint speaks plain Stratum over TCP. The proxy forwards the miner's password to Miningcore. Use the miner username for its normal worker identity and include route payout selectors in the password when desired:
+The endpoint speaks plain Stratum over TCP. The Litecoin route forwards the miner's username unchanged, so use the Litecoin address and worker there as usual. The proxy forwards the password to Miningcore; put the other coin payout addresses and per-worker weights in it:
 
 ```text
-ltc=<LTC-address>;mydoge=<MYDOGE-address>;wdc=<WDC-address>;zet=<ZET-address>;dor=<DOR-address>
+username: <LTC-address>.DG07-a
+password: mydoge=<MYDOGE-address>;wdc=<WDC-address>;zet=<ZET-address>;dor=<DOR-address>;weights=ltc:1/zet:1/dor:1
 ```
 
-The Litecoin route passes `mydoge` and `wdc` through to Miningcore for its merged child pools. Missing selectors fall back to the relevant Miningcore pool wallet.
+The `ltc` route key is used in `weights`; it is not a password payout selector. The Litecoin route passes `mydoge` and `wdc` through to Miningcore for its merged child pools. `zet` and `dor` select payout addresses for those direct routes; if either is omitted, the proxy uses that Miningcore pool's configured wallet.
 
 ## Deployment
 
@@ -47,4 +48,4 @@ docker compose ps
 docker compose logs --tail=100 proxy
 ```
 
-The Compose service binds host TCP 4445 to the proxy's container listener on TCP 3333. The edge path to `pool.arqop.org:4445` was reachable during the 2026-12-28 ET deployment check.
+The edge path to `pool.arqop.org:4445` was reachable during the 2026-12-28 ET deployment check.
