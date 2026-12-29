@@ -16,7 +16,7 @@ Each connected worker gets one minute on each route per three-minute cycle. Swit
 
 ## Miner connection
 
-After TCP 4445 is forwarded to Elias, connect with:
+The public TCP 4445 path is live and passed a Stratum subscribe check. Connect with:
 
 ```text
 stratum+tcp://pool.arqop.org:4445
@@ -47,4 +47,4 @@ docker compose ps
 docker compose logs --tail=100 proxy
 ```
 
-Confirm the edge forwards TCP 4445 to Elias before pointing miners at the public endpoint.
+The Compose service binds host TCP 4445 to the proxy's container listener on TCP 3333. The edge path to `pool.arqop.org:4445` was reachable during the 2026-12-28 ET deployment check.
